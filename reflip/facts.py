@@ -125,12 +125,25 @@ IT_PARTS = sorted(list(_it["morphemes"]) + _it["hundred"] + _it["thousand_one"] 
                   + list(_it["scales"]), key=len, reverse=True)
 
 
+HALF = {"en": re.compile(r"half (?:an? )?(\S+) "), "it": re.compile(r"mezz[oa] (\S+) "),
+        "es": re.compile(r"medi[oa] (\S+) ")}
+PER_CENT = {"en": ("cent",), "it": ("cento",), "es": ("ciento", "cien")}
+
+
 def word_numbers(words: list[str], lang: str) -> list[float]:
     """The value of each run of number words."""
     lex = LEXICON["numbers"][lang]
     scales = lex["scales"]
     out, i, n = [], 0, len(words)
     while i < n:
+        half = HALF[lang].match(" ".join(words[i:i + 3]) + " ")
+        if half and half.group(1) in scales:
+            out.append(scales[half.group(1)] / 2)            # "half a million", "mezzo milione", "medio millón"
+            i += half.group(0).count(" ")
+            continue
+        if words[i] in PER_CENT[lang] and i and words[i - 1] in ("per", "por"):
+            i += 1                                           # the "cento" of "7 per cento" is not a hundred
+            continue
         if lang == "it":
             v = italian_word(words[i])
             if v is None and words[i] in lex["one"] and i + 1 < n and words[i + 1] in scales:
@@ -233,6 +246,21 @@ def facts(text: str, lang: str) -> Facts:
     return f
 
 
+def lexicon_language(text: str) -> str | None:
+    """For a text too short to hold the common words the guess goes by: the language whose own
+    function words, negations and quantifiers are in it most often; None on a tie or none at all."""
+    words = [w.lower() for t, *_ in tokens(text) if not t[0].isdigit() for w in t.split("-")]
+    votes = {}
+    for lang in LEXICON["negations"]:
+        known = set(LEXICON["function_words"][lang]) | set(LEXICON["negations"][lang]) \
+            | {q for q in LEXICON["quantifiers"][lang] if " " not in q}
+        # a negation belongs to one language more than an article does
+        votes[lang] = sum((w in known) + (w in LEXICON["negations"][lang]) for w in words)
+    best = max(votes.values())
+    leaders = [k for k, v in votes.items() if v == best]
+    return leaders[0] if best and len(leaders) == 1 else None
+
+
 def language(text: str, hint: str | None = None) -> str | None:
     """The language to read facts in: a clear guess from the text, else the hint if the
     lexicon has it. The guess comes first because the command line's --lang defaults to en."""
@@ -241,6 +269,8 @@ def language(text: str, hint: str | None = None) -> str | None:
     lang, share = guess_language(text)
     if lang in LEXICON["negations"] and share >= 0.6:
         return lang
+    if not hint and len(text.split()) < 40:
+        return lexicon_language(text)
     return hint if hint in LEXICON["negations"] else None
 
 
@@ -313,11 +343,13 @@ def sentences(d: dict) -> list[str]:
             bits.append("new " + ", ".join(fmt(x) for x in part["added"]))
         return f"{label}: {'; '.join(bits)}." if bits else None
 
-    head = (f"{d['altered']} facts changed ({d['per_1000_words']:g} per 1,000 words)." if d["altered"]
-            else "No number, name or quantifier changed.")
     n = d["negations"]
+    # A lost "not" turns a sentence around. It is not in the count (see diff), so a head line that only said "nothing changed" would hide it.
+    head = (f"{d['altered']} fact{'' if d['altered'] == 1 else 's'} changed ({d['per_1000_words']:g} per 1,000 words)." if d["altered"]
+            else "No number, name or quantifier changed, but the negation words did: read those sentences."
+            if n["before"] != n["after"] else "No number, name, quantifier or negation word changed.")
     lines = [head, pair("Numbers", d["numbers"]), pair("Names", d["names"]),
-             (f"Negation words: {n['before']} before, {n['after']} after; not counted above, worth a look."
+             (f"Negation words: {n['before']} before, {n['after']} after; not counted among the facts, because a rewrite can say the same thing another way."
               if n["before"] != n["after"] else None),
              pair("Quantifiers", d["quantifiers"], lambda q: q.replace("_", " "))]
     return [x for x in lines if x]

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { diff } from "../../docs/app/facts.js";
+import { diff, lexiconLanguage } from "../../docs/app/facts.js";
 
 const cases = JSON.parse(readFileSync(new URL("../../tests/fixtures/facts-cases.json", import.meta.url), "utf8"));
 
@@ -20,3 +20,6 @@ for (const c of cases) {
 test("the same text changes nothing", () => {
   assert.equal(diff(cases[1].a, cases[1].a, "en").altered, 0);
 });
+
+const short = JSON.parse(readFileSync(new URL("../../tests/fixtures/short-languages.json", import.meta.url), "utf8"));
+for (const [text, lang] of short) test(`the language of a short sentence: ${text}`, () => assert.equal(lexiconLanguage(text), lang));

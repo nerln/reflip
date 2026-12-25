@@ -471,7 +471,7 @@ def cmd_diff(args: argparse.Namespace) -> int:
 
 def cmd_detect(args: argparse.Namespace) -> int:
     """Was this text written by a model? A calibrated answer, a refusal, or a watermark reading."""
-    from .cli import read_input
+    from .cli import need, read_input
     from . import detect_assess as da
 
     text = read_input(args.file)
@@ -487,6 +487,7 @@ def cmd_detect(args: argparse.Namespace) -> int:
         else:
             a = da.assess(text, None, calib, args.lang)
             if not a["refused"]:
+                need(("torch", "transformers"), "The detector (two models, about 6 GB more, downloaded the first time)")
                 from .detect import Detector
 
                 det = Detector(calib["pair"])
@@ -507,6 +508,9 @@ def cmd_detect(args: argparse.Namespace) -> int:
 
 def _watermark(text: str, args) -> dict:
     """Read a SynthID-style watermark whose secret we hold. Only that kind: see the note."""
+    from .cli import need
+
+    need(("torch", "transformers"), "Reading a watermark")
     from transformers import AutoTokenizer
     from .synthid import DEFAULT_KEYS, Scorer
 

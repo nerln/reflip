@@ -35,7 +35,7 @@ What the table settles:
 1. **Stripping invisible characters does nothing.** Same score to the second decimal. This is what most "remover" sites do.
 2. **Rules without a model do not get there.** Contractions, spelling variants, dashes and stock phrases change 2% of the words and take a tenth off the score. Removal needs an edit in every window of five tokens, and rules cannot supply that density.
 3. **One edit per window is enough, on real text.** Every model-driven row re-randomises 89 to 95% of the detector's positions, and the mean score drops from 17.6 to between 0.5 and 1.5, inside the range of unwatermarked text. The theory that predicted this is in `tests/test_synthid.py`, without any language model.
-4. **If the facts matter, use `infill`.** With numbers, names, negations and quantifiers kept out of its slots, slot filling changes 3.8 facts per thousand words at stride 3, against 17.0 for the paraphrase, and gets as many texts below 4 (22 of 24) for fewer tokens. Before the guard it changed 15.3, and the paraphrase 19.4. The paraphrase still reads better: slot filling leaves grammar slips a reader notices, which is why `paraphrase` stays the default.
+4. **If only the facts matter, use `infill`.** With numbers, names, negations and quantifiers kept out of its slots, slot filling changes 3.8 facts per thousand words at stride 3, against 17.0 for the paraphrase, and gets as many texts below 4 (22 of 24) for fewer tokens. Before the guard it changed 15.3, and the paraphrase 19.4. The paraphrase reads far better: slot filling swaps single words, and leaves sentences no editor would hand over ("We do not fresh batters", for "We do not use frozen dough", in a test of December 2026). The facts check does not see that. It is why `paraphrase` stays the default.
 5. **The guard has a price on the paraphrase.** Asking again for every paragraph that changed a fact took it from 5,100 to 14,478 tokens per thousand words and from 15 to 28 seconds, for 19.4 down to 17.0 facts changed. It also costs removal in Italian: when the model cannot rewrite a paragraph without changing a fact, the attempt that kept the facts wins, and the two Italian texts stay at z 5.6 and 4.9. Before the guard, the coverage-checked paraphrase brought all 24 texts below 4 (maximum 2.4); now 22, and all 22 English ones. A rewriter more fluent in Italian is the fix, not a looser guard.
 
 ## Why the "watermark remover" websites do nothing
@@ -57,7 +57,7 @@ Each coin depends on a token **and the 4 tokens before it**. Change one token, a
 
 ```bash
 git clone https://github.com/nerln/reflip
-pip install -e "./reflip[bench]"      # [bench] adds torch and transformers, needed for the coverage check and the benchmark
+pip install -e "./reflip[bench]"      # [bench] adds torch and transformers (a few GB): needed by `detect`, --tokenizer and the benchmark
 ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```
 
@@ -66,7 +66,7 @@ ollama pull qwen3:4b-instruct-2507-q4_K_M
 ```bash
 reflip run draft.md -o clean.md                                    # paraphrase with the local model
 reflip run draft.md --tokenizer Qwen/Qwen2.5-1.5B-Instruct -o clean.md   # same, and re-ask until 90% of 5-token windows carry an edit; prints the coverage
-reflip run draft.md --transform infill --stride 3 -o clean.md      # keeps facts best (5 changed per 1,000 words), some grammar slips
+reflip run draft.md --transform infill --stride 3 -o clean.md      # changes fewest facts (3.8 per 1,000 words), but leaves broken sentences
 reflip run draft.md --transform rules -o clean.md                  # no model at all: partial, see the table
 reflip check draft.md                                              # invisible characters, and what cannot be checked
 ```
@@ -92,11 +92,13 @@ Numbers: gone 18, 412; new 16.
 Quantifiers: gone most; new all.
 ```
 
-It reads numbers written as digits or as words in English, Italian and Spanish ("three million" and "3 million" are the same number, so is "trecentoquarantacinque" and 345), names (capitalised words that do not open a sentence, a clause, a line or a heading) and quantifiers. Negation words are counted and shown, and not added to the facts changed: their count moves whenever a rewrite says "failed to" for "did not". Every rewrite runs through it: `paraphrase` asks again for any paragraph that changed one of them, `infill` never offers one of those words to the model, and `reflip rewrite` reports `"ok": false` with exit code 3 if any are still changed at the end, keeping the text so you can look.
+It reads numbers written as digits or as words in English, Italian and Spanish ("three million" and "3 million" are the same number, so is "trecentoquarantacinque" and 345), names (capitalised words that do not open a sentence, a clause, a line or a heading) and quantifiers. Negation words are counted and shown, and the first line says so when their number moved, because a lost "not" turns a sentence around. They are not added to the facts changed, nor to the exit code: their count moves whenever a rewrite says "failed to" for "did not". Every rewrite runs through it: `paraphrase` asks again for any paragraph that changed one of them, `infill` never offers one of those words to the model, and `reflip rewrite` reports `"ok": false` with exit code 3 if any are still changed at the end, keeping the text so you can look.
 
 **How often it is right**, measured against readers who never saw its output (`docs/facts/PROTOCOL.md`, written before the sample was drawn): 120 paragraph pairs from four kinds of rewrite, in English, Italian and Spanish, each read by two Claude Sonnet annotators and a third where they disagreed. As first built, it said "something changed" correctly 55% of the time and caught 69% of the pairs where the readers found a changed number, name, negation or quantifier; it flagged a name wrongly 23 times and a negation 21 times, against one real flip of polarity in all 120. Corrected on half the pairs and measured once on the other half, it is right 58% of the time and catches 60%. And in 38% of the pairs the meaning changed in a way none of these words show: a claim added or dropped, a hedge turned into a fact. It is a check, not a proof, and the numbers above are what it counts.
 
 ## Telling machine text from human text
+
+`detect` needs the `[bench]` install, and downloads two models (about 6 GB) the first time. `diff`, `check` and `run` do not.
 
 ```bash
 reflip detect essay.md            # sentences for a person
@@ -221,8 +223,8 @@ reflip models --measure gemma3:4b  # run it over watermarked texts and see what 
 The catalogue is opinions, and it says so. `--measure` is the way to disagree with it: it
 runs the model over watermarked texts from the benchmark corpus and reports the detector
 before and after, the coverage, the share of words changed, the seconds and the tokens,
-then one sentence saying whether that is good enough. The default model measures at
-detector z 13.3 down to 0.65 with 98% coverage on this laptop.
+then one sentence saying whether that is good enough. One such run of the default
+model gave detector z 13.3 down to 0.65 with 98% coverage; over all 24 texts of the benchmark it goes from 17.6 to 0.5.
 
 Anything published as GGUF can be pulled straight from Hugging Face, because the local
 server accepts a repository reference:
@@ -282,7 +284,7 @@ More than forty "Claude watermark remover" repositories and sites appeared in Au
 
 ## Threat model, honestly
 
-- **Context length.** The published SynthID-Text uses the previous 4 tokens (the Nature paper: "we use H = 4"), and Anthropic's description is "a few words that come before". A longer context means one edit re-randomises more coins and a sparser rewrite would do; a shorter one needs a denser rewrite. The paraphrase row changes 72% of the words and does not depend on the context length in any realistic range.
+- **Context length.** The published SynthID-Text uses the previous 4 tokens (the Nature paper: "we use H = 4"), and Anthropic's description is "a few words that come before". A longer context means one edit re-randomises more coins and a sparser rewrite would do; a shorter one needs a denser rewrite. The paraphrase row changes 67% of the words and does not depend on the context length in any realistic range.
 - **Tokenizer.** Anthropic's is not public. Word-level strides do not depend on it; the coverage check uses a proxy tokenizer of similar granularity.
 - **Detector.** Anthropic may run a trained detector rather than the mean score. Every such detector is a function of the same g-values; once they are re-randomised there is nothing left to weight. Partial removal, the rules row, is where detectors differ, which is why both scores are reported.
 - **Repeated contexts.** SynthID does not watermark a position whose 4-token context already appeared in the text, and the detector masks the same positions. The benchmark scores exactly what the detector would see, so this is inside the numbers.

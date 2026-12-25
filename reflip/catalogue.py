@@ -50,14 +50,14 @@ class Model:
 CATALOGUE: list[Model] = [
     Model(
         ref="qwen3:4b-instruct-2507-q4_K_M", params="4B", size_gb=2.5,
-        good_at="Fluent English at a speed that keeps a rewrite under twenty seconds, on a "
+        good_at="Fluent English at a speed that keeps a rewrite around half a minute, on a "
                 "laptop with 16 GB of memory. This is the model every number in the README "
                 "was measured with.",
         watch_out="Its Italian is noticeably weaker than its English, and it slips on "
                   "grammar when asked to fill single words rather than rewrite a sentence.",
         languages="English well, other European languages adequately",
-        measured="24 watermarked texts: detector z from 17.6 to 0.28, 74% of words changed, "
-                 "5,800 tokens per 1,000 words, 17 seconds per text.",
+        measured="24 watermarked texts: detector z from 17.6 to 0.5, 68% of words changed, "
+                 "15,100 tokens per 1,000 words, 29 seconds per text, with the facts guard on.",
         tags=["default", "fast"],
     ),
     Model(

@@ -71,6 +71,15 @@ def get_transform(name: str) -> Transform:
         raise CliError(f"transform {name!r} is not importable: {e}", code=2) from e
 
 
+def need(modules: tuple[str, ...], what: str) -> None:
+    """Say what is missing, how to get it and how much it weighs, instead of an import error."""
+    from importlib.util import find_spec
+
+    if any(find_spec(m) is None for m in modules):
+        raise CliError(f"{what} needs PyTorch and Transformers, which the plain install leaves out (they take a few GB). "
+                       "Install them with: pip install -e \"./reflip[bench]\"")
+
+
 def one_line(exc: BaseException, limit: int = 300) -> str:
     msg = " ".join(f"{type(exc).__name__}: {exc}".split())
     return msg if len(msg) <= limit else msg[:limit - 3] + "..."
@@ -134,6 +143,8 @@ def format_scan(result) -> list[str]:
 
 def cmd_run(args: argparse.Namespace) -> int:
     fn = get_transform(args.transform)
+    if args.tokenizer:
+        need(("transformers",), "The coverage figure (--tokenizer)")
     text = read_input(args.file)
     tok = None
     if args.tokenizer:

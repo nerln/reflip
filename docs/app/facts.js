@@ -109,6 +109,9 @@ function joins(prev, nxt, lex, lang) {
   return ten >= 30 && ten % 10 === 0 && unit > 0 && unit < 10;
 }
 
+const HALF = { en: /^half (?:an? )?(\S+) /, it: /^mezz[oa] (\S+) /, es: /^medi[oa] (\S+) / };
+const PER_CENT = { en: ["cent"], it: ["cento"], es: ["ciento", "cien"] };
+
 // The value of each run of number words.
 export function wordNumbers(words, lang) {
   const lex = LEXICON.numbers[lang];
@@ -117,6 +120,14 @@ export function wordNumbers(words, lang) {
   const n = words.length;
   let i = 0;
   while (i < n) {
+    const half = HALF[lang].exec(`${words.slice(i, i + 3).join(" ")} `);
+    if (half && half[1] in scales) {
+      out.push(scales[half[1]] / 2); // "half a million", "mezzo milione", "medio millón"
+      i += half[0].split(" ").length - 1;
+      continue;
+    }
+    // the "cento" of "7 per cento" is not a hundred
+    if (i && PER_CENT[lang].includes(words[i]) && (words[i - 1] === "per" || words[i - 1] === "por")) { i++; continue; }
     if (lang === "it") {
       let v = italianWord(words[i]);
       if (v === null && lex.one.includes(words[i]) && i + 1 < n && words[i + 1] in scales) v = 1;
@@ -247,4 +258,18 @@ export function diff(original, rewritten, lang) {
     negations: { before: a.negations, after: b.negations },
     quantifiers: { missing: sorted(missingQ.elements()), added: sorted(addedQ.elements()) },
   };
+}
+
+// For a text too short to hold the common words the guess goes by: the language whose own function words, negations and quantifiers are
+// in it most often; null on a tie or none at all. The same as lexicon_language() in reflip/facts.py.
+export function lexiconLanguage(text) {
+  const words = tokens(text).filter(([t]) => !isDigit(t)).flatMap(([t]) => t.split("-")).map((w) => w.toLowerCase());
+  const votes = Object.keys(LEXICON.negations).map((lang) => {
+    const known = new Set([...LEXICON.function_words[lang], ...LEXICON.negations[lang], ...Object.keys(LEXICON.quantifiers[lang]).filter((q) => !q.includes(" "))]);
+    // a negation belongs to one language more than an article does
+    return [lang, words.reduce((n, w) => n + known.has(w) + LEXICON.negations[lang].includes(w), 0)];
+  });
+  const best = Math.max(...votes.map(([, n]) => n));
+  const leaders = votes.filter(([, n]) => n === best);
+  return best && leaders.length === 1 ? leaders[0][0] : null;
 }

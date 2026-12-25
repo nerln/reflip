@@ -5,7 +5,7 @@
 // neither side can open a connection until the answer is back.
 
 import { install, isLocked, whileLocked } from "./guard.js";
-import { diff } from "./facts.js";
+import { diff, lexiconLanguage } from "./facts.js";
 import { assess, precheck } from "./assess.js";
 import { DETECTOR, REWRITERS, partBytes, partKey } from "./models.js";
 import { ENDPOINT, count, optedOut, sentBodies } from "./stats.js";
@@ -54,12 +54,17 @@ for (const tab of document.querySelectorAll('[role="tab"]')) {
 
 // ------------------------------------------------------------------ facts
 
+// A short text may hold none of the words the language is recognised by: then the words of the facts check decide, and when they do not
+// either it is read in the language of the page, and the answer says so. A text long enough to be recognised and still like none of the three is refused.
 const factLang = (text) => {
   const p = precheck(text, { words: { any: [0, 1e9] } });
-  return ["en", "it", "es"].includes(p.language) ? p.language : null;
+  if (["en", "it", "es"].includes(p.language)) return { lang: p.language, sure: true };
+  if (p.words >= 40) return { lang: null, sure: false };
+  const lang = lexiconLanguage(text);
+  return lang ? { lang, sure: true } : { lang: ui, sure: false };
 };
 
-function renderFacts(target, d) {
+function renderFacts(target, d, sure = true) {
   const box = $(target);
   box.replaceChildren();
   const p = (cls, text) => {
@@ -72,8 +77,9 @@ function renderFacts(target, d) {
     p("bad", T.facts_lang);
     return;
   }
-  if (!d.altered) p("head good", T.facts_none);
-  else p("head bad", fill(T.facts_some, { n: d.altered, p: num(d.per_1000_words, ui, 1) }));
+  const negMoved = d.negations.before !== d.negations.after;
+  if (!d.altered) p(negMoved ? "head bad" : "head good", negMoved ? T.facts_none_neg : T.facts_none);
+  else p("head bad", fill(d.altered === 1 ? T.facts_one : T.facts_some, { n: d.altered, p: num(d.per_1000_words, ui, 1) }));
   const both = (label, part, f = (x) => x) => {
     const bits = [];
     if (part.missing.length) bits.push(`${T.gone}: ${part.missing.map(f).join(", ")}`);
@@ -82,19 +88,26 @@ function renderFacts(target, d) {
   };
   both(T.numbers, d.numbers, (x) => num(Number(x), ui, 6));
   both(T.names, d.names);
-  if (d.negations.before !== d.negations.after) {
+  if (negMoved) {
     p("", `${T.negations}. ${fill(T.neg_line, { a: d.negations.before, b: d.negations.after })}.`);
   }
   both(T.quantifiers, d.quantifiers, (q) => T.q[q] || q);
+  if (!sure) p("small", fill(T.facts_guess, { lang: T.lang_names[d.lang] }));
   p("small", T.facts_limit);
 }
 
 $("compare").addEventListener("click", () => {
   const a = $("text").value.normalize("NFC");
   const b = $("after").value.normalize("NFC");
-  if (!a.trim() || !b.trim()) return;
-  const lang = factLang(a);
-  renderFacts("facts-out", lang ? diff(a, b, lang) : null);
+  if (!a.trim() || !b.trim()) {
+    const el = document.createElement("p");
+    el.className = "bad";
+    el.textContent = T.facts_empty;
+    $("facts-out").replaceChildren(el);
+    return;
+  }
+  const { lang, sure } = factLang(a);
+  renderFacts("facts-out", lang ? diff(a, b, lang) : null, sure);
   count("facts");
 });
 
@@ -284,13 +297,13 @@ $("rewrite").addEventListener("click", async () => {
   const text = $("text").value.normalize("NFC");
   if (!text.trim()) return;
   const rw = REWRITERS.find((r) => r.id === $("rewriter").value);
-  const lang = factLang(text);
+  const { lang, sure } = factLang(text);
   try {
     const res = await run({ parts: rw.parts, status: "rewrite-status", cancelBtn: "rewrite-cancel",
       msg: { model: rw.id, body: { type: "rewrite", text, lang, rewriter: rw.id } } });
     $("rewrite-result").hidden = false;
     $("rewritten").value = res.text;
-    renderFacts("rewrite-facts", lang ? diff(text, res.text, lang) : null);
+    renderFacts("rewrite-facts", lang ? diff(text, res.text, lang) : null, sure);
     $("rewrite-status").textContent = "";
     count("rewrite", "-", rw.id);
   } catch (e) {

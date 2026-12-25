@@ -234,5 +234,90 @@
   "a": "Las lluvias fueron escasas en el norte.",
   "b": "Las lluvias fueron muy pocas en el norte.",
   "altered": 0
+ },
+ {
+  "name": "en half a million is not a million",
+  "lang": "en",
+  "a": "We sold half a million loaves in the year.",
+  "b": "We sold a million loaves in the year.",
+  "altered": 2,
+  "numbers": {
+   "missing": [
+    "500000"
+   ],
+   "added": [
+    "1000000"
+   ]
+  }
+ },
+ {
+  "name": "it mezzo milione and digits",
+  "lang": "it",
+  "a": "La sede nuova costa mezzo milione di euro.",
+  "b": "La sede nuova costa 500.000 euro.",
+  "altered": 0,
+  "numbers": {
+   "missing": [],
+   "added": []
+  }
+ },
+ {
+  "name": "es medio millon and digits",
+  "lang": "es",
+  "a": "La sede nueva cuesta medio millón de euros.",
+  "b": "La sede nueva cuesta 500.000 euros.",
+  "altered": 0,
+  "numbers": {
+   "missing": [],
+   "added": []
+  }
+ },
+ {
+  "name": "it per cento is not a hundred",
+  "lang": "it",
+  "a": "Ha prodotto il 7% in meno.",
+  "b": "Ha prodotto il 7 per cento in meno.",
+  "altered": 0,
+  "numbers": {
+   "missing": [],
+   "added": []
+  }
+ },
+ {
+  "name": "es por ciento is not a hundred",
+  "lang": "es",
+  "a": "Gastó un 7% menos.",
+  "b": "Gastó un 7 por ciento menos.",
+  "altered": 0,
+  "numbers": {
+   "missing": [],
+   "added": []
+  }
+ },
+ {
+  "name": "it cento on its own is still a hundred",
+  "lang": "it",
+  "a": "Sono venute cento persone.",
+  "b": "Sono venute 90 persone.",
+  "altered": 2,
+  "numbers": {
+   "missing": [
+    "100"
+   ],
+   "added": [
+    "90"
+   ]
+  }
+ },
+ {
+  "name": "en a lost not moves the negations only",
+  "lang": "en",
+  "a": "We do not use frozen dough here.",
+  "b": "We use frozen dough here.",
+  "altered": 0,
+  "negations": {
+   "before": 1,
+   "after": 0
+  }
  }
 ]

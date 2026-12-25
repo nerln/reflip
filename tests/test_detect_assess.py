@@ -73,3 +73,42 @@ def test_the_answer_is_json_without_the_text():
     a = da.assess(LONG_EN, feats(0.9), calib())
     blob = json.dumps(a)
     assert "council met" not in blob                           # numbers only, never the text
+
+
+def test_no_evidence_says_how_much_the_threshold_misses():
+    a = da.assess(LONG_EN, feats(1.05), calib())
+    assert any("caught 80% of the machine texts" in line for line in da.sentences(a))
+
+
+def test_a_handful_of_learner_essays_is_not_reported_as_a_rate():
+    c = calib()
+    c["learners"] = {"human_l2/en/medium": {"n": 1, "fp": 1, "fpr": 1.0, "fpr_upper": 1.0}}
+    said = " ".join(da.sentences(da.assess(LONG_EN, feats(1.05), c)))
+    assert "only 1 of this length" in said and "100" not in said.split("second language")[1]
+
+
+def test_the_shipped_calibrations_are_the_second_round_and_match_its_published_summary():
+    from pathlib import Path
+    root = Path(da.__file__).resolve().parent.parent
+    summary = json.loads((root / "data/results/detect-v2/summary.json").read_text())
+    for path, pair, given in ((root / "reflip/detect_calibration.json", "qwen2.5-1.5b", {"en/long", "it/long", "es/long"}),
+                              (root / "docs/app/calibration-browser.json", "qwen2.5-0.5b-q4f16", {"it/long", "es/long"})):
+        c = json.loads(path.read_text())
+        assert c["v"] == 2 and c["pair"] == pair and c["fpr"] == 0.005
+        assert {k for k, v in c["cells"].items() if v["allowed"]} == given
+        for k, cell in c["cells"].items():
+            assert cell["tpr"] == summary[pair]["cells"][k]["tpr"] and cell["fpr"] == summary[pair]["cells"][k]["fpr"]
+        for b, x in c["buckets"].items():
+            assert len(x["human_scores"]) == 750 and x["threshold"] == summary[pair]["thresholds"][b]["main"]
+
+
+def test_the_table_of_the_readme_is_the_one_that_was_measured():
+    from pathlib import Path
+    root = Path(da.__file__).resolve().parent.parent
+    cells = json.loads((root / "data/results/detect-v2/summary.json").read_text())["qwen2.5-1.5b"]["cells"]
+    for page in ("README.md", "docs/index.html"):
+        text = (root / page).read_text()
+        for lang in ("en", "it", "es"):
+            c = cells[f"{lang}/long"]
+            assert f"{c['auroc']:.2f}, verdict given" in text
+            assert f"catches {c['tpr']:.0%}, flagged {c['fp']} of {c['n_human']}" in text, (page, lang)

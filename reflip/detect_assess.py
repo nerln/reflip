@@ -10,8 +10,8 @@ The answer never says "AI" or "human" on its own. It says two things:
 1. How many of the human texts we measured, at this length, scored at least as
    machine-like as this one. That needs no assumption about who usually sends texts to
    the tool, and it is the number that matters to a person being accused.
-2. Whether the score crosses the threshold set to flag 1% of human texts, but only for a
-   language and length where the benchmark showed the threshold catches machine text and
+2. Whether the score crosses the threshold set to flag 0.5% of human texts (1% in the first
+   round), but only for a language and length where the benchmark showed the threshold catches machine text and
    flags at most 2% of human text even at the top of its interval. Elsewhere the tool
    refuses, and prints the numbers that made it refuse.
 
@@ -27,6 +27,7 @@ from pathlib import Path
 
 from .detect import guess_language, word_count
 
+FEW_LEARNERS = 20   # below this, a rate would read as a finding
 CALIBRATION = Path(__file__).resolve().parent / "detect_calibration.json"
 LANG_NAMES = {"en": "English", "it": "Italian", "es": "Spanish"}
 
@@ -128,6 +129,7 @@ def assess(text: str, features: dict | None, calib: dict, lang: str | None = Non
                           "The share of human texts below still holds.")
         return out
     out["verdict"] = "machine-like" if s > b["threshold"] else "no evidence"
+    out["threshold_fpr"] = calib.get("fpr", 0.01)   # what the threshold was set to flag
     return out
 
 
@@ -144,14 +146,18 @@ def sentences(a: dict) -> list[str]:
                      f"{cell.get('fpr_upper', 0.02):.1%} of human texts in this language and length "
                      "(95% upper bound).")
     elif a.get("verdict") == "no evidence":
-        lines.append("Verdict: no evidence of machine writing at the 1% threshold. That is not proof a "
-                     "person wrote it.")
+        missed = f" It caught {cell['tpr']:.0%} of the machine texts measured here and missed the rest." if cell.get("tpr") is not None else ""
+        lines.append(f"Verdict: no evidence of machine writing at the {a.get('threshold_fpr', 0.01):.1%} threshold.{missed} "
+                     "That is not proof a person wrote it.")
     if a.get("refused"):
         lines.append(a["refused"])
     if a.get("human_tail"):
         name = LANG_NAMES.get(a.get("language"), "this language")
         l2 = a.get("learners")
-        if l2:
+        if l2 and l2["n"] < FEW_LEARNERS:
+            lines.append(f"Texts by people writing {name} as a second language: only {l2['n']} of this length "
+                         "were measured, too few to say how often they are flagged.")
+        elif l2:
             lines.append(f"Essays by people writing {name} as a second language, at this length, crossed the "
                          f"threshold {l2['fp']} times in {l2['n']} ({l2['fpr']:.1%}; up to {l2['fpr_upper']:.1%}).")
         else:

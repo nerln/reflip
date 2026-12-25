@@ -61,4 +61,15 @@ Learners' false-positive rates at both thresholds. Rewritten text's AUROC and ca
 
 ## Changes after seeing results
 
-None yet.
+None to the detectors, the rule, the split or the threshold.
+
+Two counts differ from the plan above. The corpus builder asks for 20% more machine texts than
+planned, to cover failures; none failed, and all of them were kept: 24 per generator, language and
+length instead of 20, 648 in all, filed by the length they came out at (71 to 73 per cell). Of the 45
+rewritten texts planned, 44 exist (14 in Spanish instead of 15); why one is missing was not recorded.
+
+## Outcome
+
+Recomputed on 25 December 2026 from the saved scores, with every figure equal to the first run
+(`data/results/detect-v2/summary.md`). The command line's detector gives a verdict in 3 cells (first
+round: 1), the browser's in 2 (first round: 0), so both ship this round's calibration, as fixed above.

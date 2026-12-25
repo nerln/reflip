@@ -516,8 +516,13 @@ def cmd_rewrite(args) -> int:
             continue
         # --allow-fact-changes: the detector is measured on what reflip hands back, and the
         # facts it changed are recorded next to the text rather than used to drop it
-        p = subprocess.run([str(reflip), "rewrite", "-", "--json", "--allow-fact-changes"],
-                           input=r["text"], capture_output=True, text=True, timeout=900)
+        try:
+            p = subprocess.run([str(reflip), "rewrite", "-", "--json", "--allow-fact-changes"],
+                               input=r["text"], capture_output=True, text=True, timeout=900)
+        except subprocess.TimeoutExpired:
+            # a busy machine, not the text: the next run tries it again
+            print(f"{r['id']}: reflip took over 900 s; left for the next run", file=sys.stderr)
+            continue
         if p.returncode != 0:
             print(f"{r['id']}: reflip exited {p.returncode}: {(p.stdout + p.stderr)[-300:]}", file=sys.stderr)
             continue
@@ -566,7 +571,7 @@ def cmd_manifest(args) -> int:
             r["topic_source"] = source.get((r["lang"], r["topic"]))
             if r.get("genre") == "news":
                 del r["topic"]
-    target = ROOT / "docs" / "detect" / "corpus-manifest.json"
+    target = ROOT / "docs" / "detect" / ("corpus-manifest.json" if ROUND == 1 else f"corpus-manifest-v{ROUND}.json")
     target.write_text(json.dumps({"humans": humans, "machine": machine}, ensure_ascii=False))
     print(f"{target}: {len(humans)} human sources, {len(machine)} machine texts", file=sys.stderr)
     return 0

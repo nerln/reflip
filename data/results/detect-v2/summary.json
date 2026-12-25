@@ -1,0 +1,788 @@
+{
+ "qwen2.5-1.5b": {
+  "pair": "qwen2.5-1.5b",
+  "cells": {
+   "en/short": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.8348703703703704,
+    "auroc_low": 0.7892037037037037,
+    "auroc_high": 0.8752592592592593,
+    "tpr": 0.125,
+    "fp": 6,
+    "fpr": 0.008,
+    "fpr_upper": 0.01572841096999705,
+    "second": {
+     "tpr": 0.1527777777777778,
+     "fp": 11,
+     "fpr": 0.014666666666666666,
+     "fpr_upper": 0.024160020081594707
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.79, under 0.85"
+   },
+   "en/medium": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9245185185185185,
+    "auroc_low": 0.8923888888888889,
+    "auroc_high": 0.9534814814814815,
+    "tpr": 0.1388888888888889,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.003986343053701278,
+    "second": {
+     "tpr": 0.3333333333333333,
+     "fp": 3,
+     "fpr": 0.004,
+     "fpr_upper": 0.010305486836214699
+    },
+    "allowed": false,
+    "why": "the threshold catches 14% of machine texts, under half"
+   },
+   "en/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9584259259259259,
+    "auroc_low": 0.931037037037037,
+    "auroc_high": 0.979925925925926,
+    "tpr": 0.6111111111111112,
+    "fp": 4,
+    "fpr": 0.005333333333333333,
+    "fpr_upper": 0.012162807904464942,
+    "second": {
+     "tpr": 0.625,
+     "fp": 8,
+     "fpr": 0.010666666666666666,
+     "fpr_upper": 0.01916367617964376
+    },
+    "allowed": true,
+    "why": "AUROC 0.96 (lower bound 0.93); catches 61% of machine texts; flags at most 1.2% of human texts (95% upper bound)"
+   },
+   "it/short": {
+    "n_human": 750,
+    "n_ai": 71,
+    "auroc": 0.7864225352112676,
+    "auroc_low": 0.727718309859155,
+    "auroc_high": 0.840056338028169,
+    "tpr": 0.2112676056338028,
+    "fp": 4,
+    "fpr": 0.005333333333333333,
+    "fpr_upper": 0.012162807904464942,
+    "second": {
+     "tpr": 0.23943661971830985,
+     "fp": 6,
+     "fpr": 0.008,
+     "fpr_upper": 0.01572841096999705
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.73, under 0.85"
+   },
+   "it/medium": {
+    "n_human": 750,
+    "n_ai": 73,
+    "auroc": 0.9117260273972603,
+    "auroc_low": 0.8641643835616438,
+    "auroc_high": 0.9504657534246576,
+    "tpr": 0.3698630136986301,
+    "fp": 2,
+    "fpr": 0.0026666666666666666,
+    "fpr_upper": 0.008370383435938152,
+    "second": {
+     "tpr": 0.5616438356164384,
+     "fp": 8,
+     "fpr": 0.010666666666666666,
+     "fpr_upper": 0.01916367617964376
+    },
+    "allowed": false,
+    "why": "the threshold catches 37% of machine texts, under half"
+   },
+   "it/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9871111111111112,
+    "auroc_low": 0.9775185185185186,
+    "auroc_high": 0.9944814814814815,
+    "tpr": 0.75,
+    "fp": 4,
+    "fpr": 0.005333333333333333,
+    "fpr_upper": 0.012162807904464942,
+    "second": {
+     "tpr": 0.7916666666666666,
+     "fp": 7,
+     "fpr": 0.009333333333333334,
+     "fpr_upper": 0.017459010619673917
+    },
+    "allowed": true,
+    "why": "AUROC 0.99 (lower bound 0.98); catches 75% of machine texts; flags at most 1.2% of human texts (95% upper bound)"
+   },
+   "es/short": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.8719444444444444,
+    "auroc_low": 0.8237222222222222,
+    "auroc_high": 0.9141481481481482,
+    "tpr": 0.2638888888888889,
+    "fp": 9,
+    "fpr": 0.012,
+    "fpr_upper": 0.020846707787520215,
+    "second": {
+     "tpr": 0.2777777777777778,
+     "fp": 12,
+     "fpr": 0.016,
+     "fpr_upper": 0.025794756356500952
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.82, under 0.85"
+   },
+   "es/medium": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.950037037037037,
+    "auroc_low": 0.9224259259259259,
+    "auroc_high": 0.9728148148148148,
+    "tpr": 0.4444444444444444,
+    "fp": 8,
+    "fpr": 0.010666666666666666,
+    "fpr_upper": 0.01916367617964376,
+    "second": {
+     "tpr": 0.5972222222222222,
+     "fp": 13,
+     "fpr": 0.017333333333333333,
+     "fpr_upper": 0.027417124956200245
+    },
+    "allowed": false,
+    "why": "the threshold catches 44% of machine texts, under half"
+   },
+   "es/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9870925925925926,
+    "auroc_low": 0.9738518518518519,
+    "auroc_high": 0.9964074074074074,
+    "tpr": 0.8611111111111112,
+    "fp": 8,
+    "fpr": 0.010666666666666666,
+    "fpr_upper": 0.01916367617964376,
+    "second": {
+     "tpr": 0.8611111111111112,
+     "fp": 11,
+     "fpr": 0.014666666666666666,
+     "fpr_upper": 0.024160020081594707
+    },
+    "allowed": true,
+    "why": "AUROC 0.99 (lower bound 0.97); catches 86% of machine texts; flags at most 1.9% of human texts (95% upper bound)"
+   }
+  },
+  "generators": {
+   "gemma3/short": {
+    "n": 71,
+    "auroc": 0.8967574334898278,
+    "auroc_low": 0.8708544600938967,
+    "auroc_high": 0.9224225352112676,
+    "tpr": 0.2112676056338028
+   },
+   "qwen3/short": {
+    "n": 72,
+    "auroc": 0.8844012345679012,
+    "auroc_low": 0.8423703703703703,
+    "auroc_high": 0.9225987654320987,
+    "tpr": 0.3194444444444444
+   },
+   "sonnet/short": {
+    "n": 72,
+    "auroc": 0.7101604938271605,
+    "auroc_low": 0.6478950617283951,
+    "auroc_high": 0.7660308641975309,
+    "tpr": 0.06944444444444445
+   },
+   "gemma3/medium": {
+    "n": 73,
+    "auroc": 0.9459908675799087,
+    "auroc_low": 0.9147823439878234,
+    "auroc_high": 0.9712937595129376,
+    "tpr": 0.2465753424657534
+   },
+   "qwen3/medium": {
+    "n": 72,
+    "auroc": 0.9754074074074074,
+    "auroc_low": 0.9605,
+    "auroc_high": 0.9889197530864198,
+    "tpr": 0.6527777777777778
+   },
+   "sonnet/medium": {
+    "n": 72,
+    "auroc": 0.8545432098765432,
+    "auroc_low": 0.8076296296296296,
+    "auroc_high": 0.896320987654321,
+    "tpr": 0.05555555555555555
+   },
+   "gemma3/long": {
+    "n": 72,
+    "auroc": 0.9936358024691359,
+    "auroc_low": 0.988358024691358,
+    "auroc_high": 0.9975308641975309,
+    "tpr": 0.8472222222222222
+   },
+   "qwen3/long": {
+    "n": 72,
+    "auroc": 0.9708580246913581,
+    "auroc_low": 0.9422530864197531,
+    "auroc_high": 0.9927222222222222,
+    "tpr": 0.8611111111111112
+   },
+   "sonnet/long": {
+    "n": 72,
+    "auroc": 0.9632345679012345,
+    "auroc_low": 0.9463395061728395,
+    "auroc_high": 0.9776604938271605,
+    "tpr": 0.5138888888888888
+   }
+  },
+  "rewritten": {
+   "medium": {
+    "n": 18,
+    "auroc": 0.5862469135802469,
+    "tpr": 0.16666666666666666
+   },
+   "long": {
+    "n": 26,
+    "auroc": 0.6081025641025641,
+    "tpr": 0.15384615384615385
+   }
+  },
+  "learners": {
+   "human_l2/en/medium": {
+    "n": 135,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.02194620899648649,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/en/long": {
+    "n": 15,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.18103627252208462,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/it/short": {
+    "n": 407,
+    "fp": 2,
+    "fpr": 0.004914004914004914,
+    "fpr_upper": 0.015387347709213716,
+    "fp_second": 3,
+    "fpr_second": 0.007371007371007371
+   },
+   "human_l2/it/medium": {
+    "n": 364,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.008196259708308755,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/it/long": {
+    "n": 1,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.95,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/es/short": {
+    "n": 7,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.34816365513116077,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/es/medium": {
+    "n": 130,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.02278060709122924,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/es/long": {
+    "n": 13,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.20581666518655062,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/en/medium": {
+    "n": 150,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.01977343816450844,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/it/short": {
+    "n": 404,
+    "fp": 6,
+    "fpr": 0.01485148514851485,
+    "fpr_upper": 0.029101230342837216,
+    "fp_second": 12,
+    "fpr_second": 0.0297029702970297
+   },
+   "human_l2_corrected/it/medium": {
+    "n": 361,
+    "fp": 3,
+    "fpr": 0.008310249307479225,
+    "fpr_upper": 0.021337226790906078,
+    "fp_second": 5,
+    "fpr_second": 0.013850415512465374
+   },
+   "human_l2_corrected/it/long": {
+    "n": 2,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.776393202250021,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/es/short": {
+    "n": 7,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.34816365513116077,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/es/medium": {
+    "n": 132,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.022439348489406666,
+    "fp_second": 2,
+    "fpr_second": 0.015151515151515152
+   },
+   "human_l2_corrected/es/long": {
+    "n": 11,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.2384041903808526,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   }
+  },
+  "verdicts": 3,
+  "thresholds": {
+   "short": {
+    "main": -0.8129058650919754,
+    "second": -0.8214788201988921,
+    "n_calib": 750
+   },
+   "medium": {
+    "main": -0.8359290183118063,
+    "second": -0.8627449969881194,
+    "n_calib": 750
+   },
+   "long": {
+    "main": -0.9022515968146053,
+    "second": -0.907332946781933,
+    "n_calib": 750
+   }
+  }
+ },
+ "qwen2.5-0.5b-q4f16": {
+  "pair": "qwen2.5-0.5b-q4f16",
+  "cells": {
+   "en/short": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.7191481481481482,
+    "auroc_low": 0.6510555555555556,
+    "auroc_high": 0.7809074074074074,
+    "tpr": 0.041666666666666664,
+    "fp": 3,
+    "fpr": 0.004,
+    "fpr_upper": 0.010305486836214699,
+    "second": {
+     "tpr": 0.05555555555555555,
+     "fp": 5,
+     "fpr": 0.006666666666666667,
+     "fpr_upper": 0.013965911621168375
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.65, under 0.85"
+   },
+   "en/medium": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.8496111111111111,
+    "auroc_low": 0.8014629629629629,
+    "auroc_high": 0.8925925925925926,
+    "tpr": 0.125,
+    "fp": 2,
+    "fpr": 0.0026666666666666666,
+    "fpr_upper": 0.008370383435938152,
+    "second": {
+     "tpr": 0.16666666666666666,
+     "fp": 6,
+     "fpr": 0.008,
+     "fpr_upper": 0.01572841096999705
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.80, under 0.85"
+   },
+   "en/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.956,
+    "auroc_low": 0.9362222222222222,
+    "auroc_high": 0.9722222222222222,
+    "tpr": 0.3194444444444444,
+    "fp": 5,
+    "fpr": 0.006666666666666667,
+    "fpr_upper": 0.013965911621168375,
+    "second": {
+     "tpr": 0.4027777777777778,
+     "fp": 6,
+     "fpr": 0.008,
+     "fpr_upper": 0.01572841096999705
+    },
+    "allowed": false,
+    "why": "the threshold catches 32% of machine texts, under half"
+   },
+   "it/short": {
+    "n_human": 750,
+    "n_ai": 71,
+    "auroc": 0.7791737089201878,
+    "auroc_low": 0.7167887323943662,
+    "auroc_high": 0.8391737089201878,
+    "tpr": 0.08450704225352113,
+    "fp": 2,
+    "fpr": 0.0026666666666666666,
+    "fpr_upper": 0.008370383435938152,
+    "second": {
+     "tpr": 0.11267605633802817,
+     "fp": 3,
+     "fpr": 0.004,
+     "fpr_upper": 0.010305486836214699
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.72, under 0.85"
+   },
+   "it/medium": {
+    "n_human": 750,
+    "n_ai": 73,
+    "auroc": 0.9019908675799087,
+    "auroc_low": 0.859634703196347,
+    "auroc_high": 0.9419543378995434,
+    "tpr": 0.4657534246575342,
+    "fp": 8,
+    "fpr": 0.010666666666666666,
+    "fpr_upper": 0.01916367617964376,
+    "second": {
+     "tpr": 0.5616438356164384,
+     "fp": 16,
+     "fpr": 0.021333333333333333,
+     "fpr_upper": 0.0322220408958215
+    },
+    "allowed": false,
+    "why": "the threshold catches 47% of machine texts, under half"
+   },
+   "it/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9864444444444445,
+    "auroc_low": 0.9765,
+    "auroc_high": 0.9937407407407407,
+    "tpr": 0.6527777777777778,
+    "fp": 2,
+    "fpr": 0.0026666666666666666,
+    "fpr_upper": 0.008370383435938152,
+    "second": {
+     "tpr": 0.7777777777777778,
+     "fp": 8,
+     "fpr": 0.010666666666666666,
+     "fpr_upper": 0.01916367617964376
+    },
+    "allowed": true,
+    "why": "AUROC 0.99 (lower bound 0.98); catches 65% of machine texts; flags at most 0.8% of human texts (95% upper bound)"
+   },
+   "es/short": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.844462962962963,
+    "auroc_low": 0.7998518518518518,
+    "auroc_high": 0.8855925925925926,
+    "tpr": 0.09722222222222222,
+    "fp": 2,
+    "fpr": 0.0026666666666666666,
+    "fpr_upper": 0.008370383435938152,
+    "second": {
+     "tpr": 0.1111111111111111,
+     "fp": 3,
+     "fpr": 0.004,
+     "fpr_upper": 0.010305486836214699
+    },
+    "allowed": false,
+    "why": "AUROC lower bound 0.80, under 0.85"
+   },
+   "es/medium": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9434444444444444,
+    "auroc_low": 0.9166851851851852,
+    "auroc_high": 0.9675555555555555,
+    "tpr": 0.4861111111111111,
+    "fp": 3,
+    "fpr": 0.004,
+    "fpr_upper": 0.010305486836214699,
+    "second": {
+     "tpr": 0.5694444444444444,
+     "fp": 10,
+     "fpr": 0.013333333333333334,
+     "fpr_upper": 0.02251132665662196
+    },
+    "allowed": false,
+    "why": "the threshold catches 49% of machine texts, under half"
+   },
+   "es/long": {
+    "n_human": 750,
+    "n_ai": 72,
+    "auroc": 0.9654814814814815,
+    "auroc_low": 0.941462962962963,
+    "auroc_high": 0.9841666666666666,
+    "tpr": 0.6805555555555556,
+    "fp": 3,
+    "fpr": 0.004,
+    "fpr_upper": 0.010305486836214699,
+    "second": {
+     "tpr": 0.7222222222222222,
+     "fp": 6,
+     "fpr": 0.008,
+     "fpr_upper": 0.01572841096999705
+    },
+    "allowed": true,
+    "why": "AUROC 0.97 (lower bound 0.94); catches 68% of machine texts; flags at most 1.0% of human texts (95% upper bound)"
+   }
+  },
+  "generators": {
+   "gemma3/short": {
+    "n": 71,
+    "auroc": 0.8274616588419406,
+    "auroc_low": 0.7766259780907668,
+    "auroc_high": 0.8796181533646322,
+    "tpr": 0.08450704225352113
+   },
+   "qwen3/short": {
+    "n": 72,
+    "auroc": 0.8357530864197531,
+    "auroc_low": 0.7759938271604938,
+    "auroc_high": 0.8856481481481482,
+    "tpr": 0.125
+   },
+   "sonnet/short": {
+    "n": 72,
+    "auroc": 0.6568271604938272,
+    "auroc_low": 0.5976419753086419,
+    "auroc_high": 0.7137592592592592,
+    "tpr": 0.013888888888888888
+   },
+   "gemma3/medium": {
+    "n": 73,
+    "auroc": 0.8991111111111111,
+    "auroc_low": 0.8538751902587519,
+    "auroc_high": 0.9381674277016743,
+    "tpr": 0.3424657534246575
+   },
+   "qwen3/medium": {
+    "n": 72,
+    "auroc": 0.9455617283950617,
+    "auroc_low": 0.9090246913580247,
+    "auroc_high": 0.9759567901234568,
+    "tpr": 0.6666666666666666
+   },
+   "sonnet/medium": {
+    "n": 72,
+    "auroc": 0.812358024691358,
+    "auroc_low": 0.7673271604938272,
+    "auroc_high": 0.8522037037037037,
+    "tpr": 0.06944444444444445
+   },
+   "gemma3/long": {
+    "n": 72,
+    "auroc": 0.9864135802469136,
+    "auroc_low": 0.9791049382716049,
+    "auroc_high": 0.9927469135802469,
+    "tpr": 0.6944444444444444
+   },
+   "qwen3/long": {
+    "n": 72,
+    "auroc": 0.9779876543209877,
+    "auroc_low": 0.9605370370370371,
+    "auroc_high": 0.9914074074074074,
+    "tpr": 0.8055555555555556
+   },
+   "sonnet/long": {
+    "n": 72,
+    "auroc": 0.9225740740740741,
+    "auroc_low": 0.8947592592592593,
+    "auroc_high": 0.9479876543209876,
+    "tpr": 0.1527777777777778
+   }
+  },
+  "rewritten": {
+   "medium": {
+    "n": 18,
+    "auroc": 0.631358024691358,
+    "tpr": 0.16666666666666666
+   },
+   "long": {
+    "n": 26,
+    "auroc": 0.5817777777777777,
+    "tpr": 0.11538461538461539
+   }
+  },
+  "learners": {
+   "human_l2/en/medium": {
+    "n": 135,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.02194620899648649,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/en/long": {
+    "n": 15,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.18103627252208462,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/it/short": {
+    "n": 407,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.007333499257901485,
+    "fp_second": 1,
+    "fpr_second": 0.002457002457002457
+   },
+   "human_l2/it/medium": {
+    "n": 364,
+    "fp": 1,
+    "fpr": 0.0027472527472527475,
+    "fpr_upper": 0.012965764019542,
+    "fp_second": 1,
+    "fpr_second": 0.0027472527472527475
+   },
+   "human_l2/it/long": {
+    "n": 1,
+    "fp": 1,
+    "fpr": 1.0,
+    "fpr_upper": 1.0,
+    "fp_second": 1,
+    "fpr_second": 1.0
+   },
+   "human_l2/es/short": {
+    "n": 7,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.34816365513116077,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/es/medium": {
+    "n": 130,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.02278060709122924,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2/es/long": {
+    "n": 13,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.20581666518655062,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/en/medium": {
+    "n": 150,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.01977343816450844,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/it/short": {
+    "n": 404,
+    "fp": 4,
+    "fpr": 0.009900990099009901,
+    "fpr_upper": 0.022513016858158968,
+    "fp_second": 6,
+    "fpr_second": 0.01485148514851485
+   },
+   "human_l2_corrected/it/medium": {
+    "n": 361,
+    "fp": 2,
+    "fpr": 0.00554016620498615,
+    "fpr_upper": 0.017336396352735026,
+    "fp_second": 7,
+    "fpr_second": 0.019390581717451522
+   },
+   "human_l2_corrected/it/long": {
+    "n": 2,
+    "fp": 1,
+    "fpr": 0.5,
+    "fpr_upper": 0.9746794344808963,
+    "fp_second": 1,
+    "fpr_second": 0.5
+   },
+   "human_l2_corrected/es/short": {
+    "n": 7,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.34816365513116077,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   },
+   "human_l2_corrected/es/medium": {
+    "n": 132,
+    "fp": 1,
+    "fpr": 0.007575757575757576,
+    "fpr_upper": 0.035432715924432374,
+    "fp_second": 4,
+    "fpr_second": 0.030303030303030304
+   },
+   "human_l2_corrected/es/long": {
+    "n": 11,
+    "fp": 0,
+    "fpr": 0.0,
+    "fpr_upper": 0.2384041903808526,
+    "fp_second": 0,
+    "fpr_second": 0.0
+   }
+  },
+  "verdicts": 2,
+  "thresholds": {
+   "short": {
+    "main": -0.7784117767514024,
+    "second": -0.787697325092694,
+    "n_calib": 750
+   },
+   "medium": {
+    "main": -0.8228495077647566,
+    "second": -0.8358211619695564,
+    "n_calib": 750
+   },
+   "long": {
+    "main": -0.8536839032179921,
+    "second": -0.8650178193470269,
+    "n_calib": 750
+   }
+  }
+ }
+}

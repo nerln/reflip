@@ -189,7 +189,7 @@ function renderAnswer(a) {
     p("", fill(T.tail, { of: t.of, k: t.count, share: pct(t.share, ui), lo: pct(t.low, ui), hi: pct(t.high, ui) }));
   }
   if (a.verdict === "machine-like") p("head bad", fill(T.verdict_machine, { up: pct(a.cell.fpr_upper, ui), lang: L }));
-  else if (a.verdict === "no evidence") p("head", T.verdict_none);
+  else if (a.verdict === "no evidence") p("head", fill(T.verdict_none, { tpr: pct(a.cell.tpr, ui) }));
   const r = a.refused;
   if (r?.why === "too_short") p("head", fill(T.refuse_short, { w: r.words, min: r.min }));
   else if (r?.why === "language") p("head", T.refuse_lang);
@@ -201,7 +201,7 @@ function renderAnswer(a) {
   }
   if (a.human_tail) {
     const l2 = a.learners;
-    p("", l2 ? fill(T.learners, { lang: L, k: l2.fp, n: l2.n, share: pct(l2.fpr, ui), up: pct(l2.fpr_upper, ui) })
+    p("", l2 && l2.n < 20 ? fill(T.learners_few, { lang: L, n: l2.n }) : l2 ? fill(T.learners, { lang: L, k: l2.fp, n: l2.n, share: pct(l2.fpr, ui), up: pct(l2.fpr_upper, ui) })
       : fill(T.learners_none, { lang: L }));
   }
   p("small", T.vendor);

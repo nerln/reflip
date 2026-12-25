@@ -448,13 +448,14 @@ reflip models --measure gemma3:4b  </code></pre>
   <section id="detect">
     <div class="shell narrow">
       <p class="eyebrow">07 / the other direction</p>
-      <h2>Was this written by a model? One cell of nine earns an answer.</h2>
+      <h2>Was this written by a model? For long texts, sometimes.</h2>
       <p class="lede">
         <code>reflip detect</code> runs Binoculars, the detector that won a protocol written
-        before any detector ran: 3,520 human texts and 432 machine texts from three model
-        families, in English, Italian and Spanish, at three lengths. It gives a verdict only
-        where the measured error allows one, and always says how many measured human texts
-        scored as high as yours.
+        before any detector ran, and was measured again on new texts under a stricter threshold:
+        9,000 human texts and 648 machine texts from three model families, in English, Italian
+        and Spanish, at three lengths. It gives a verdict only where the measured error allows
+        one, which is the long texts, and always says how many measured human texts scored as
+        high as yours.
       </p>
     </div>
 
@@ -465,9 +466,9 @@ reflip models --measure gemma3:4b  </code></pre>
             <tr><th scope="col"></th><th scope="col">short (40 to 99 words)</th><th scope="col">medium (100 to 300)</th><th scope="col">long (301 to 600)</th></tr>
           </thead>
           <tbody>
-            <tr><td>English</td><td>AUROC 0.83, refused</td><td>0.92, refused: catches 46%</td><td><strong>0.97, verdict given</strong>: catches 50%, flagged 0 of 300 humans</td></tr>
-            <tr><td>Italian</td><td>0.82, refused</td><td>0.94, refused: flagged 10 of 300</td><td>0.99, refused: flagged 2 of 220</td></tr>
-            <tr><td>Spanish</td><td>0.88, refused</td><td>0.98, refused: flagged 11 of 300</td><td>0.98, refused: flagged 2 of 300</td></tr>
+            <tr><td>English</td><td>AUROC 0.83, refused</td><td>0.92, refused: catches 14%</td><td><strong>0.96, verdict given</strong>: catches 61%, flagged 4 of 750 humans</td></tr>
+            <tr><td>Italian</td><td>0.79, refused</td><td>0.91, refused: catches 37%</td><td><strong>0.99, verdict given</strong>: catches 75%, flagged 4 of 750 humans</td></tr>
+            <tr><td>Spanish</td><td>0.87, refused</td><td>0.95, refused: catches 44%</td><td><strong>0.99, verdict given</strong>: catches 86%, flagged 8 of 750 humans</td></tr>
           </tbody>
         </table>
       </div>
@@ -479,9 +480,10 @@ reflip models --measure gemma3:4b  </code></pre>
           A verdict needs an AUROC whose 95% lower bound is at least 0.85, a threshold that
           catches half the machine texts, and a false-positive rate under 2% at the top of its
           interval. There is no probability: it would be read as the chance that a person
-          cheated. reflip's own rewrites fall to an AUROC of 0.56 and 0.71. Learners of English
-          were never flagged (0 of 135); learners of Spanish, 3 of 130. Claude Haiku is the
-          hardest family to tell apart. And no detector here reads Claude's or Gemini's
+          cheated. "No evidence" is not a clean bill: the threshold misses about half of the long
+          texts by Claude Sonnet and nearly all of the medium ones, and reflip's own rewrites fall
+          to an AUROC of 0.59 and 0.61, close to chance. Of the essays by people writing in a
+          second language it flagged 2 of 1,072, but only 29 of those are long. And no detector here reads Claude's or Gemini's
           watermark: only Anthropic and Google hold those secrets.
         </p>
       </div>
@@ -489,8 +491,8 @@ reflip models --measure gemma3:4b  </code></pre>
         <a href="app/">In your browser</a>, the facts check, detection and rewriting run on
         your device. While a text is being processed the page locks its own network access, a
         test fails if any request leaves, and the page counts four values from fixed lists,
-        never the text. The smaller browser detector gives no verdict in any cell; the page
-        says so, and why.
+        never the text. The smaller browser detector gives a verdict only for long texts in
+        Italian and Spanish; everywhere else the page refuses, and says why.
       </p>
     </div>
   </section>

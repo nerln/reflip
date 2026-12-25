@@ -7,8 +7,8 @@ named, the share of ngram_len-token windows that contain an edit, which is the q
 the SynthID detector actually cares about). Everything else is dispatch: `bench` and
 `corpus` forward their arguments to those modules, `transforms` lists the registry.
 
-Design decision: `reflip check` refuses to pretend. Anthropic's key is private, so no  # stylecheck: allow, the cryptographic term
-program outside Anthropic can tell whether a text carries Claude's watermark. `check` only
+Design decision: `reflip check` refuses to pretend. Anthropic's key is private, so  # stylecheck: allow, the cryptographic term
+only Anthropic's own detector (in private preview) can tell whether a text carries Claude's watermark. `check` only
 scans for invisible characters, which are a different, trivially removable marker, and
 then says so in one sentence. Failures exit non-zero with one line and no traceback:
 a missing Ollama should read like a missing Ollama, not like a stack dump.

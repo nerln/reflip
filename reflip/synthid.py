@@ -1,8 +1,8 @@
 """Open SynthID-Text testbed.
 
 Anthropic says Claude's text watermark is "a version of the SynthID-Text approach"
-(https://www.anthropic.com/news/claude-text-watermark). Their key is private, so nobody  # stylecheck: allow, the cryptographic term
-outside Anthropic can score Claude text. What we CAN do is run the published algorithm
+(https://www.anthropic.com/news/claude-text-watermark). Their key is private, so only  # stylecheck: allow, the cryptographic term
+their own detector (in private preview) can score Claude text. What we CAN do is run the published algorithm
 (transformers' SynthIDTextWatermarkLogitsProcessor, Dathathri et al., Nature 2024) with a
 secret we own, on an open model, and measure exactly what each edit does to the
 detector. That is what this module provides.

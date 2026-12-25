@@ -498,20 +498,21 @@ reflip models --measure gemma3:4b  </code></pre>
   <section id="unverifiable" class="weight">
     <div class="shell narrow">
       <p class="eyebrow">08 / what this cannot verify</p>
-      <h2>Nobody outside Anthropic can check this against Claude's own detector.</h2>
+      <h2>This has not been checked against Claude's own detector.</h2>
       <p class="lede">
-        Anthropic's secret is private. So is the context length its detector reads,
-        and so is the detector itself. What runs here is the published SynthID-Text
-        algorithm, at its published settings, against an open model and a secret of
+        Anthropic's secret is private, and so is the context length its detector reads.
+        The detector itself is in
+        <a href="https://www.anthropic.com/news/claude-text-watermark">private preview</a>:
+        organisations that qualify, independent researchers among them, can ask for
+        access. What runs here is the published SynthID-Text algorithm, at its published settings, against an open model and a secret of
         its own.
       </p>
       <div class="note">
         <p>
           That is the whole limit of what can be shown, and it is worth stating
-          plainly rather than in a footnote: a tool that claims to have checked a
-          removal against Claude's real detector is lying, because that detector is
-          not something anyone outside Anthropic can run. What is verified here is the
-          published method, applied honestly, with the numbers published alongside it.
+          plainly rather than in a footnote. If a tool says it checked a removal against
+          Claude's real detector, ask how it got access: there is no public way to run
+          it. What is verified here is the published method, applied honestly, with the numbers published alongside it.
         </p>
       </div>
     </div>

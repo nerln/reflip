@@ -6,8 +6,8 @@ not the same kind of thing.
 
 **A watermark** is proof, but only for whoever holds the secret. reflip can find the
 SynthID-style watermark its own benchmark uses, because it holds that secret. It cannot find
-Anthropic's (on every Claude model launched since 2 August 2026) or Google's, and nothing
-outside those companies can: the secret is the whole point of the design. Every place this
+Anthropic's (on every Claude model launched since 2 August 2026) or Google's: that takes
+the detector of the company, because the secret is the whole point of the design. Every place this
 module is offered says so.
 
 **Zero-shot statistics** need no secret and prove nothing on their own. Machine text tends

@@ -1,14 +1,14 @@
 # reflip
 
-Nobody outside Anthropic can tell you whether a Claude text still carries its watermark, and reflip cannot either.
+reflip cannot tell you whether a Claude text still carries its watermark. Only Anthropic's own detector can, and it is not open to the public: since September 2026 it is [in private preview](https://www.anthropic.com/news/claude-text-watermark) for organisations that qualify, independent researchers among them. reflip has not been tested against it.
 
 What reflip does is measure. It rewrites text with a local model until a SynthID-style watermark stops registering on the published detector, checked with a secret of its own on an open model. It checks that the rewrite kept the numbers, names, negations and quantifiers. And it estimates whether a text was written by a model, with the error it measured and a refusal wherever that error is too large to say anything. The same tools run in a browser, on the reader's own device: [nerln.github.io/reflip/app](https://nerln.github.io/reflip/app/).
 
-Since 2 August 2026 Claude's text carries a statistical watermark, "a version of the SynthID-Text approach" in Anthropic's words. The watermark is a bias in which words were chosen; it is not a hidden character, and nobody outside Anthropic holds the secret that reads it. Every number below comes from reflip's own check and can be reproduced with the commands next to it.
+Since 2 August 2026 Claude's text carries a statistical watermark, "a version of the SynthID-Text approach" in Anthropic's words. The watermark is a bias in which words were chosen; it is not a hidden character, and only Anthropic holds the secret that reads it. Every number below comes from reflip's own check and can be reproduced with the commands next to it.
 
 - **With the default local model, nothing leaves your machine.** The rewriter is a 2.5 GB model under Ollama. Any OpenAI-compatible endpoint works too, and then the text goes to that endpoint.
 - **The measurement is the product.** The rewriting is ordinary; the detector before and after, the share of watermark positions left untouched, the facts kept and the tokens spent are what the forty-odd other "Claude watermark removers" do not publish.
-- **It says what it cannot know.** Anthropic's secret, context length and detector are private. The benchmark uses the published algorithm at its published settings; the threat-model section says how the answer moves if theirs differ.
+- **It says what it cannot know.** Anthropic's secret and context length are private, and its detector answers only those who were given access. The benchmark uses the published algorithm at its published settings; the threat-model section says how the answer moves if theirs differ.
 - **What it is for.** Measuring what an edit does to a text: to a watermark, to its facts, to a detector's score. It is not built to decide things about people, such as grading, hiring or accusing someone of using a model, and its detection answers are worded so that they cannot be read that way.
 
 ## What the numbers say
@@ -104,7 +104,7 @@ reflip detect essay.md --json     # the same answer as numbers
 reflip detect essay.md --watermark --watermark-keys 1,2,3   # also read a SynthID-style watermark whose keys you hold
 ```
 
-Two families of evidence, and they are not the same kind of thing. **A watermark** is proof, for whoever holds its secret: reflip reads the SynthID-style watermark of its own benchmark, because it holds that secret. It cannot read Anthropic's (on Claude models launched since 2 August 2026) or Google's, and nothing outside those companies can; every answer says so. **Zero-shot detectors** need no secret and prove nothing on their own: machine text tends to be more predictable to a language model, and Binoculars, Fast-DetectGPT, perplexity and burstiness turn that tendency into a score.
+Two families of evidence, and they are not the same kind of thing. **A watermark** is proof, for whoever holds its secret: reflip reads the SynthID-style watermark of its own benchmark, because it holds that secret. It cannot read Anthropic's (on Claude models launched since 2 August 2026) or Google's: that takes the detector of the company, and every answer says so. **Zero-shot detectors** need no secret and prove nothing on their own: machine text tends to be more predictable to a language model, and Binoculars, Fast-DetectGPT, perplexity and burstiness turn that tendency into a score.
 
 How far a score can be trusted was measured, under a protocol written before any detector ran (`docs/detect/PREREG.md`): 3,520 human texts (Wikipedia, and BBC, Il Post and El País articles) and 432 machine texts from three model families, in English, Italian and Spanish, at three lengths, plus 45 machine texts rewritten by reflip and 300 essays by people writing English or Spanish as a second language. Thresholds were set on one half and every number comes from the other. Binoculars on the Qwen2.5 1.5B pair won by the pre-registered rule (mean AUROC 0.965 on medium and long texts).
 

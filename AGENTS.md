@@ -60,8 +60,8 @@ Set `REFLIP_HOST` to point at a server somewhere other than `http://localhost:11
 Two facts, and neither of them is "the watermark is gone":
 
 - The measured coverage, and that the detector positions were re-randomised.
-- That nobody outside Anthropic can verify the result against Claude's own detector,
-  because the secret is private. What was verified is the published algorithm with a
+- That the result was not checked against Claude's own detector, which is in private
+  preview and answers only organisations Anthropic gave access to. What was verified is the published algorithm with a
   secret of ours, on an open model, and those numbers are in the repository.
 
 Claiming a removal that was checked against the real detector would be a lie, and it is
